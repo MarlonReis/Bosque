@@ -1,0 +1,143 @@
+{
+  "descricao": "Leitura da interface. Posições de texto em UTF-16, base zero e fim exclusivo. Linhas visíveis em base um. Nenhum arquivo comprova envio ou conformidade integral ao XSD.",
+  "totalCentavos": 758729,
+  "totalExibido": "R$ 7.587,29",
+  "pagamentos": 2,
+  "tipo": "S-1210",
+  "origemPrevista": "S-1200",
+  "periodoApuracao": "2026-09",
+  "casos": [
+    {
+      "arquivo": "dados/edicao/S1210.xml",
+      "sha256": "cdd00ee87dd79552947905c37f7f1af149cb46eeec66f7dae715422e118d214a",
+      "infoPgto": [
+        {
+          "inicioUTF16": 548,
+          "fimExclusivoUTF16": 780,
+          "linhas": [
+            16,
+            22
+          ],
+          "textoSelecionado": "<infoPgto>\n                <dtPgto>2026-09-05</dtPgto>\n                <tpPgto>1</tpPgto>\n                <perRef>2026-09</perRef>\n                <ideDmDev>1</ideDmDev>\n                <vrLiq>6027.92</vrLiq>\n            </infoPgto>"
+        },
+        {
+          "inicioUTF16": 793,
+          "fimExclusivoUTF16": 1025,
+          "linhas": [
+            23,
+            29
+          ],
+          "textoSelecionado": "<infoPgto>\n                <dtPgto>2026-09-05</dtPgto>\n                <tpPgto>1</tpPgto>\n                <perRef>2026-09</perRef>\n                <ideDmDev>2</ideDmDev>\n                <vrLiq>1559.37</vrLiq>\n            </infoPgto>"
+        }
+      ],
+      "ideBenef": {
+        "inicioUTF16": 480,
+        "fimExclusivoUTF16": 1045,
+        "linhas": [
+          14,
+          30
+        ],
+        "textoSelecionado": "<ideBenef>\n            <cpfBenef>00000000000</cpfBenef>\n            <infoPgto>\n                <dtPgto>2026-09-05</dtPgto>\n                <tpPgto>1</tpPgto>\n                <perRef>2026-09</perRef>\n                <ideDmDev>1</ideDmDev>\n                <vrLiq>6027.92</vrLiq>\n            </infoPgto>\n            <infoPgto>\n                <dtPgto>2026-09-05</dtPgto>\n                <tpPgto>1</tpPgto>\n                <perRef>2026-09</perRef>\n                <ideDmDev>2</ideDmDev>\n                <vrLiq>1559.37</vrLiq>\n            </infoPgto>\n        </ideBenef>"
+      }
+    },
+    {
+      "arquivo": "dados/edicao/S1210_CRLF.xml",
+      "sha256": "6485be8382308ef45cac93220f36216fb772c76bf7d33439232bf9ec9285cb3d",
+      "infoPgto": [
+        {
+          "inicioUTF16": 640,
+          "fimExclusivoUTF16": 878,
+          "linhas": [
+            17,
+            23
+          ],
+          "textoSelecionado": "<infoPgto>\r\n                <dtPgto>2026-09-05</dtPgto>\r\n                <tpPgto>1</tpPgto>\r\n                <perRef>2026-09</perRef>\r\n                <ideDmDev>1</ideDmDev>\r\n                <vrLiq>6027.92</vrLiq>\r\n            </infoPgto>"
+        },
+        {
+          "inicioUTF16": 892,
+          "fimExclusivoUTF16": 1130,
+          "linhas": [
+            24,
+            30
+          ],
+          "textoSelecionado": "<infoPgto>\r\n                <dtPgto>2026-09-05</dtPgto>\r\n                <tpPgto>1</tpPgto>\r\n                <perRef>2026-09</perRef>\r\n                <ideDmDev>2</ideDmDev>\r\n                <vrLiq>1559.37</vrLiq>\r\n            </infoPgto>"
+        }
+      ],
+      "ideBenef": {
+        "inicioUTF16": 493,
+        "fimExclusivoUTF16": 1151,
+        "linhas": [
+          14,
+          31
+        ],
+        "textoSelecionado": "<ideBenef>\r\n            <cpfBenef>00000000000</cpfBenef>\r\n            <!-- Conferência 🌿 <infoPgto>não é um pagamento</infoPgto> -->\r\n            <infoPgto>\r\n                <dtPgto>2026-09-05</dtPgto>\r\n                <tpPgto>1</tpPgto>\r\n                <perRef>2026-09</perRef>\r\n                <ideDmDev>1</ideDmDev>\r\n                <vrLiq>6027.92</vrLiq>\r\n            </infoPgto>\r\n            <infoPgto>\r\n                <dtPgto>2026-09-05</dtPgto>\r\n                <tpPgto>1</tpPgto>\r\n                <perRef>2026-09</perRef>\r\n                <ideDmDev>2</ideDmDev>\r\n                <vrLiq>1559.37</vrLiq>\r\n            </infoPgto>\r\n        </ideBenef>"
+      }
+    },
+    {
+      "arquivo": "dados/edicao/S1210_prefixo.xml",
+      "sha256": "85c41855567a405c2351911a1579283b5ff4195f653c81cd55dfec8a2006a0f7",
+      "infoPgto": [
+        {
+          "inicioUTF16": 620,
+          "fimExclusivoUTF16": 888,
+          "linhas": [
+            16,
+            22
+          ],
+          "textoSelecionado": "<es:infoPgto>\n                <es:dtPgto>2026-09-05</es:dtPgto>\n                <es:tpPgto>1</es:tpPgto>\n                <es:perRef>2026-09</es:perRef>\n                <es:ideDmDev>1</es:ideDmDev>\n                <es:vrLiq>6027.92</es:vrLiq>\n            </es:infoPgto>"
+        },
+        {
+          "inicioUTF16": 901,
+          "fimExclusivoUTF16": 1169,
+          "linhas": [
+            23,
+            29
+          ],
+          "textoSelecionado": "<es:infoPgto>\n                <es:dtPgto>2026-09-05</es:dtPgto>\n                <es:tpPgto>1</es:tpPgto>\n                <es:perRef>2026-09</es:perRef>\n                <es:ideDmDev>2</es:ideDmDev>\n                <es:vrLiq>1559.37</es:vrLiq>\n            </es:infoPgto>"
+        }
+      ],
+      "ideBenef": {
+        "inicioUTF16": 543,
+        "fimExclusivoUTF16": 1192,
+        "linhas": [
+          14,
+          30
+        ],
+        "textoSelecionado": "<es:ideBenef>\n            <es:cpfBenef>00000000000</es:cpfBenef>\n            <es:infoPgto>\n                <es:dtPgto>2026-09-05</es:dtPgto>\n                <es:tpPgto>1</es:tpPgto>\n                <es:perRef>2026-09</es:perRef>\n                <es:ideDmDev>1</es:ideDmDev>\n                <es:vrLiq>6027.92</es:vrLiq>\n            </es:infoPgto>\n            <es:infoPgto>\n                <es:dtPgto>2026-09-05</es:dtPgto>\n                <es:tpPgto>1</es:tpPgto>\n                <es:perRef>2026-09</es:perRef>\n                <es:ideDmDev>2</es:ideDmDev>\n                <es:vrLiq>1559.37</es:vrLiq>\n            </es:infoPgto>\n        </es:ideBenef>"
+      }
+    },
+    {
+      "arquivo": "dados/edicao/S1210_uma_linha.xml",
+      "sha256": "bbc181b6044bfaee8f1f9efeb9d05ca3038457c07250f888a465a0582ca5ced6",
+      "infoPgto": [
+        {
+          "inicioUTF16": 381,
+          "fimExclusivoUTF16": 515,
+          "linhas": [
+            1,
+            1
+          ],
+          "textoSelecionado": "<infoPgto><dtPgto>2026-09-05</dtPgto><tpPgto>1</tpPgto><perRef>2026-09</perRef><ideDmDev>1</ideDmDev><vrLiq>6027.92</vrLiq></infoPgto>"
+        },
+        {
+          "inicioUTF16": 515,
+          "fimExclusivoUTF16": 649,
+          "linhas": [
+            1,
+            1
+          ],
+          "textoSelecionado": "<infoPgto><dtPgto>2026-09-05</dtPgto><tpPgto>1</tpPgto><perRef>2026-09</perRef><ideDmDev>2</ideDmDev><vrLiq>1559.37</vrLiq></infoPgto>"
+        }
+      ],
+      "ideBenef": {
+        "inicioUTF16": 339,
+        "fimExclusivoUTF16": 660,
+        "linhas": [
+          1,
+          1
+        ],
+        "textoSelecionado": "<ideBenef><cpfBenef>00000000000</cpfBenef><infoPgto><dtPgto>2026-09-05</dtPgto><tpPgto>1</tpPgto><perRef>2026-09</perRef><ideDmDev>1</ideDmDev><vrLiq>6027.92</vrLiq></infoPgto><infoPgto><dtPgto>2026-09-05</dtPgto><tpPgto>1</tpPgto><perRef>2026-09</perRef><ideDmDev>2</ideDmDev><vrLiq>1559.37</vrLiq></infoPgto></ideBenef>"
+      }
+    }
+  ]
+}

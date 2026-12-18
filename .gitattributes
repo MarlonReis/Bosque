@@ -1,0 +1,4 @@
+dados/** -text
+vendor/** -text
+media/cm.* -text
+*.webp binary

@@ -1,0 +1,34 @@
+OK · cartão Id
+OK · cartão xmlns
+OK · cartão tpAmb
+OK · cartão tpPgto
+OK · cartão vrLiq
+OK · seleção, filtro, privacidade, exportação e retorno da validação na aba Resumo
+OK · clique, guia, fechamento, pai, irmãos, Ctrl+C e Esc dados/edicao/S1210.xml
+OK · clique, guia, fechamento, pai, irmãos, Ctrl+C e Esc dados/edicao/S1210_CRLF.xml
+OK · clique, guia, fechamento, pai, irmãos, Ctrl+C e Esc dados/edicao/S1210_prefixo.xml
+OK · clique, guia, fechamento, pai, irmãos, Ctrl+C e Esc dados/edicao/S1210_uma_linha.xml
+OK · janela 350 430
+OK · janela 480 560
+OK · janela 720 580
+OK · janela 900 640
+OK · janela 980 680
+OK · janela 1366 768
+OK · janela 1920 1080
+OK · edição, troca de versão e descarte do cartão fixado
+OK · cenários de interface sem exceções
+OK · logo, busca, filtro, total do evento, pagamento selecionado, árvore e privacidade
+OK · arquivos em memória capturados pelo botão Exportar, com o filtro do demonstrativo 2
+OK · segundo bloco completo e navegação ao demonstrativo 2 do S-1200 com retorno
+OK · Resumo 350 430
+OK · Resumo 470 780
+OK · Resumo 720 580
+OK · Resumo 900 640
+OK · Resumo 980 680
+OK · Resumo 1280 720
+OK · Resumo 1366 768
+OK · Resumo 1920 1080
+OK · conteúdo, identidade, versão 0.5.0 e ícone em 36 entradas no VSIX
+OK · Excel e PDF legíveis · 1 registro(s) · 1 página(s) de PDF
+OK · Excel e PDF legíveis · 2 registro(s) · 1 página(s) de PDF
+OK · Excel e PDF legíveis · 155 registro(s) · 7 página(s) de PDF

@@ -1,0 +1,5 @@
+eSocial Explorer · Bosque
+Projeto local entregue para uso e desenvolvimento do solicitante.
+A publicação e o licenciamento público ficam a critério do titular do projeto.
+Os componentes de terceiros mantêm suas licenças, documentadas em THIRD_PARTY.md.
+Este projeto é independente e não tem vínculo oficial com o governo brasileiro ou com a TOTVS.

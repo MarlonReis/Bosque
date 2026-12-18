@@ -1,0 +1,4 @@
+AMD EPYC 9V74 80-Core Processor v24.24.0 linux x64
+{"bytes":681,"nodes":25,"msAnalise":19.2,"msResumoComFiltro":0.7,"usBusca":0.036,"heapMiB":9.6}
+{"bytes":134413,"nodes":6013,"msAnalise":111.2,"msResumoComFiltro":5.7,"usBusca":0.108,"heapMiB":18.44}
+{"bytes":1005547,"nodes":45019,"msAnalise":479.7,"msResumoComFiltro":33.7,"usBusca":0.193,"heapMiB":53.06}

@@ -1,0 +1,32 @@
+<es:eSocial xmlns:es="http://www.esocial.gov.br/schema/evt/evtPgtos/v_S_01_03_00">
+    <es:evtPgtos Id="ID1123456780000002026090512000000001">
+        <es:ideEvento>
+            <es:indRetif>1</es:indRetif>
+            <es:perApur>2026-09</es:perApur>
+            <es:tpAmb>2</es:tpAmb>
+            <es:procEmi>1</es:procEmi>
+            <es:verProc>12.1.2702.1</es:verProc>
+        </es:ideEvento>
+        <es:ideEmpregador>
+            <es:tpInsc>1</es:tpInsc>
+            <es:nrInsc>12345678</es:nrInsc>
+        </es:ideEmpregador>
+        <es:ideBenef>
+            <es:cpfBenef>00000000000</es:cpfBenef>
+            <es:infoPgto>
+                <es:dtPgto>2026-09-05</es:dtPgto>
+                <es:tpPgto>1</es:tpPgto>
+                <es:perRef>2026-09</es:perRef>
+                <es:ideDmDev>1</es:ideDmDev>
+                <es:vrLiq>6027.92</es:vrLiq>
+            </es:infoPgto>
+            <es:infoPgto>
+                <es:dtPgto>2026-09-05</es:dtPgto>
+                <es:tpPgto>1</es:tpPgto>
+                <es:perRef>2026-09</es:perRef>
+                <es:ideDmDev>2</es:ideDmDev>
+                <es:vrLiq>1559.37</es:vrLiq>
+            </es:infoPgto>
+        </es:ideBenef>
+    </es:evtPgtos>
+</es:eSocial>

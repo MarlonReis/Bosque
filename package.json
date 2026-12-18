@@ -1,0 +1,327 @@
+{
+  "name": "esocial-explorer",
+  "displayName": "eSocial Explorer · Bosque",
+  "description": "Explore o XML do eSocial com a Foxy, confira pagamentos e demonstrativos, consulte campos e exporte o resumo para Excel ou PDF.",
+  "version": "0.5.0",
+  "icon": "media/foxy.png",
+  "publisher": "bosque-local",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other",
+    "Themes"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:xml",
+    "onCustomEditor:esocialExplorer.bosque"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "esocialExplorer.open",
+        "title": "Abrir no eSocial Explorer",
+        "category": "eSocial Explorer",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "esocialExplorer.select",
+        "title": "Selecionar bloco XML",
+        "category": "eSocial Explorer"
+      },
+      {
+        "command": "esocialExplorer.parent",
+        "title": "Selecionar elemento pai",
+        "category": "eSocial Explorer"
+      },
+      {
+        "command": "esocialExplorer.down",
+        "title": "Voltar ao filho",
+        "category": "eSocial Explorer"
+      },
+      {
+        "command": "esocialExplorer.pretty",
+        "title": "Visualizar indentado",
+        "category": "eSocial Explorer"
+      },
+      {
+        "command": "esocialExplorer.format",
+        "title": "Formatar XML",
+        "category": "eSocial Explorer"
+      },
+      {
+        "command": "esocialExplorer.copy",
+        "title": "Copiar bloco original",
+        "category": "eSocial Explorer"
+      },
+      {
+        "command": "esocialExplorer.prettyCopy",
+        "title": "Copiar bloco formatado",
+        "category": "eSocial Explorer"
+      },
+      {
+        "command": "esocialExplorer.summary",
+        "title": "Alternar Código e Resumo",
+        "category": "eSocial Explorer"
+      },
+      {
+        "command": "esocialExplorer.origin",
+        "title": "Ver evento de origem",
+        "category": "eSocial Explorer"
+      },
+      {
+        "command": "esocialExplorer.back",
+        "title": "Voltar ao evento anterior",
+        "category": "eSocial Explorer"
+      },
+      {
+        "command": "esocialExplorer.flow",
+        "title": "Mostrar fluxo de eventos",
+        "category": "eSocial Explorer"
+      },
+      {
+        "command": "esocialExplorer.check",
+        "title": "Validar XML",
+        "category": "eSocial Explorer"
+      },
+      {
+        "command": "esocialExplorer.schema",
+        "title": "Escolher pasta de esquemas XSD",
+        "category": "eSocial Explorer"
+      },
+      {
+        "command": "esocialExplorer.docs",
+        "title": "Abrir documentação oficial",
+        "category": "eSocial Explorer"
+      },
+      {
+        "command": "esocialExplorer.fold",
+        "title": "Recolher ou expandir bloco",
+        "category": "eSocial Explorer"
+      },
+      {
+        "command": "esocialExplorer.workcopy",
+        "title": "Criar cópia de trabalho",
+        "category": "eSocial Explorer"
+      },
+      {
+        "command": "esocialExplorer.book",
+        "title": "Atualizar documentação do eSocial",
+        "category": "eSocial Explorer"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "esocialExplorer.bosque",
+        "displayName": "eSocial Explorer · Bosque",
+        "selector": [
+          {
+            "filenamePattern": "*.[xX][mM][lL]"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "esocialExplorer.open",
+          "when": "editorLangId == xml && activeCustomEditorId != esocialExplorer.bosque",
+          "group": "navigation@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "esocialExplorer.open",
+          "when": "resourceExtname == .xml"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "esocialExplorer.open",
+          "when": "editorLangId == xml",
+          "group": "esocial@1"
+        },
+        {
+          "command": "esocialExplorer.select",
+          "when": "editorLangId == xml",
+          "group": "esocial"
+        },
+        {
+          "command": "esocialExplorer.origin",
+          "when": "editorLangId == xml",
+          "group": "esocial"
+        },
+        {
+          "command": "esocialExplorer.pretty",
+          "when": "editorLangId == xml",
+          "group": "esocial"
+        },
+        {
+          "command": "esocialExplorer.check",
+          "when": "editorLangId == xml",
+          "group": "esocial"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "esocialExplorer.select",
+        "key": "ctrl+k ctrl+alt+x",
+        "mac": "cmd+k cmd+alt+x",
+        "when": "editorLangId == xml || activeCustomEditorId == esocialExplorer.bosque"
+      },
+      {
+        "command": "esocialExplorer.parent",
+        "key": "ctrl+k ctrl+alt+p",
+        "mac": "cmd+k cmd+alt+p",
+        "when": "editorLangId == xml || activeCustomEditorId == esocialExplorer.bosque"
+      },
+      {
+        "command": "esocialExplorer.origin",
+        "key": "ctrl+k ctrl+alt+o",
+        "mac": "cmd+k cmd+alt+o",
+        "when": "editorLangId == xml || activeCustomEditorId == esocialExplorer.bosque"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "bosque-esocial",
+          "title": "eSocial Explorer",
+          "icon": "media/leaf.svg"
+        }
+      ]
+    },
+    "views": {
+      "bosque-esocial": [
+        {
+          "id": "esocialExplorer.events",
+          "name": "Eventos relacionados"
+        },
+        {
+          "id": "esocialExplorer.xml",
+          "name": "Estrutura XML"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "eSocial Explorer",
+      "properties": {
+        "esocialExplorer.guides": {
+          "type": "boolean",
+          "default": true,
+          "description": "Desenhar guias tracejadas em Bosque."
+        },
+        "esocialExplorer.hints": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostrar descrições ao lado das tags."
+        },
+        "esocialExplorer.fox": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostrar a ilustração estática de Foxy."
+        },
+        "esocialExplorer.mask": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mascarar identificadores pessoais nos painéis."
+        },
+        "esocialExplorer.inspect": {
+          "type": "boolean",
+          "default": true,
+          "description": "Abrir o editor Bosque em inspeção, com clique para selecionar."
+        },
+        "esocialExplorer.tabSize": {
+          "type": "integer",
+          "default": 0,
+          "description": "Tamanho do recuo. Zero herda o editor.",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "esocialExplorer.delay": {
+          "type": "integer",
+          "default": 130,
+          "description": "Intervalo entre análises em milissegundos.",
+          "minimum": 30,
+          "maximum": 1500
+        },
+        "esocialExplorer.maxMB": {
+          "type": "integer",
+          "default": 5,
+          "description": "Limite de leitura por arquivo em MiB.",
+          "minimum": 1,
+          "maximum": 25
+        },
+        "esocialExplorer.maxFiles": {
+          "type": "integer",
+          "default": 450,
+          "description": "Máximo de arquivos para busca de vínculos.",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "esocialExplorer.scope": {
+          "type": "string",
+          "default": "workspace",
+          "description": "Buscar em documentos abertos ou nas pastas da área de trabalho confiável.",
+          "enum": [
+            "workspace",
+            "abertos"
+          ]
+        },
+        "esocialExplorer.nativeFormatting": {
+          "type": "boolean",
+          "default": false,
+          "description": "Registrar o formatador opcional no editor nativo para documentos eSocial."
+        },
+        "esocialExplorer.catalogPath": {
+          "type": "string",
+          "default": "",
+          "description": "Pasta local escolhida para dados XSD. Configuração pessoal, usada em ambiente confiável.",
+          "scope": "machine"
+        }
+      }
+    },
+    "themes": [
+      {
+        "label": "Bosque · eSocial",
+        "uiTheme": "vs-dark",
+        "path": "./media/bosque.json"
+      }
+    ]
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Somente leitura do documento aberto. Sem busca em pasta nem validação externa."
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "scripts": {
+    "compile": "node scripts/build.cjs",
+    "vscode:prepublish": "npm run compile",
+    "typecheck": "tsc --noEmit",
+    "lint": "node scripts/lint.cjs",
+    "test": "npm run compile && node --test test/*.test.cjs",
+    "test:ui": "npm run compile && node test/ui.cjs",
+    "test:host": "npm run compile && node test/host-run.cjs",
+    "package": "npm run compile && vsce package --no-dependencies --allow-missing-repository",
+    "package:offline": "npm run compile && python3 scripts/package.py",
+    "catalog": "node scripts/import.cjs",
+    "bench": "node test/bench.cjs",
+    "preview": "npm run compile && node scripts/preview.cjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.14.0",
+    "@types/vscode": "1.96.0",
+    "@vscode/test-electron": "2.5.2",
+    "@vscode/vsce": "3.3.2",
+    "playwright": "1.51.1",
+    "typescript": "5.8.3"
+  }
+}

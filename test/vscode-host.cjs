@@ -1,0 +1,16 @@
+const v=require('vscode'),path=require('node:path'),assert=require('node:assert/strict')
+exports.run=async()=>{
+ const ext=v.extensions.getExtension('bosque-local.esocial-explorer')
+ assert(ext)
+ await ext.activate()
+ const doc=await v.workspace.openTextDocument(v.Uri.file(path.resolve(__dirname,'../dados/edicao/S1210.xml')))
+ const original=doc.getText(),editor=await v.window.showTextDocument(doc)
+ const p=new v.Position(15,16)
+ editor.selection=new v.Selection(p,p)
+ await v.commands.executeCommand('esocialExplorer.select')
+ assert.equal(editor.selection.start.line,15);assert.equal(editor.selection.end.line,21)
+ assert.equal(doc.getText(editor.selection),require('../dados/selecao-esperada.json').casos.find(c=>c.arquivo.endsWith('/S1210.xml')).infoPgto[0].textoSelecionado)
+ await v.commands.executeCommand('esocialExplorer.open',doc.uri)
+ assert.equal(v.window.tabGroups.activeTabGroup.activeTab.input.viewType,'esocialExplorer.bosque')
+ assert.equal(doc.getText(),original);assert(!doc.isDirty)
+}

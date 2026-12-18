@@ -1,0 +1,11 @@
+.vscode/**
+test/**
+dados/**
+docs/**
+scripts/**
+src/**
+*.vsix
+release/**
+node_modules/**
+.git/**
+tsconfig.json

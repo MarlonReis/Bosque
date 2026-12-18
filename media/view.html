@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src {{origin}}; font-src {{origin}}; style-src {{origin}}; script-src 'nonce-{{nonce}}';">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="{{base}}/cm.css"><link rel="stylesheet" href="{{base}}/view.css">
+<link rel="stylesheet" href="{{base}}/summary.css">
+<title>eSocial Explorer · Bosque</title>
+</head>
+<body>
+<main>
+  <aside id="left" aria-label="Explorador eSocial">
+    <section class="relations">
+      <h2><button data-icon="layers" data-fold="related" aria-expanded="true">Eventos relacionados</button>
+        <button data-icon="left" id="hideNav" title="Recolher árvores" aria-label="Recolher árvores"></button></h2>
+      <div id="related"></div>
+    </section>
+    <section class="tree">
+      <h2><button data-icon="xml" data-fold="structure" aria-expanded="true">Estrutura XML</button>
+        <button data-icon="search" id="find" aria-label="Buscar elemento" title="Buscar elemento"></button></h2>
+      <input hidden type="search" placeholder="Buscar elemento…" id="search" aria-label="Buscar elemento">
+      <div id="structure"></div>
+    </section>
+  </aside>
+  <div id="middle">
+    <header>
+      <button id="nav" data-icon="left" title="Mostrar ou recolher árvores" aria-label="Mostrar ou recolher árvores"></button>
+      <div class="file"><img class="foxyBrand" src="{{base}}/foxy.png" alt="Foxy" title="eSocial Explorer · Bosque"><span id="filename">XML</span></div>
+      <div class="grow"></div>
+      <div id="tabs"><button id="code" data-icon="code" aria-pressed="true">Código</button><button id="summary" data-icon="list" aria-pressed="false">Resumo</button></div>
+      <button id="help" data-icon="right" aria-label="Mostrar ou recolher guia" title="Mostrar ou recolher guia"></button>
+    </header>
+    <div id="toolbar">
+      <nav id="crumb" aria-label="Caminho do elemento"></nav>
+      <button id="edit" title="Alternar edição e inspeção">Editar</button>
+      <button id="more" aria-label="Mais ações" title="Mais ações" aria-expanded="false" data-icon="more"></button>
+    </div>
+    <div id="menu" hidden>
+      <button id="pretty">Visualizar indentado</button><button id="check">Validar XML</button>
+      <button data-act="format">Formatar XML</button><button data-act="copy">Copiar bloco original</button>
+      <button data-act="prettyCopy">Copiar bloco formatado</button><button data-act="parent">Selecionar elemento pai</button>
+      <button data-act="down">Voltar ao filho</button><button data-act="fold">Recolher ou expandir</button>
+      <button data-act="back">Voltar ao evento anterior</button><button data-act="book">Atualizar documentação</button><button data-act="schema">Escolher pasta dos XSD</button>
+      <button data-act="native">Reabrir no editor nativo</button>
+    </div>
+    <div id="pane"><div id="editor"></div><div id="lines"></div><section id="fieldTip" role="dialog" aria-modal="false" aria-labelledby="tipTitle" aria-describedby="tipPurpose" hidden></section></div>
+    <div id="report" role="region" aria-label="Resumo do evento" hidden></div>
+    <div id="notice" aria-live="polite" hidden></div>
+    <div id="split" role="separator" tabindex="0" aria-label="Altura do fluxo" aria-orientation="horizontal"></div>
+    <div id="dock"><button class="docktab" id="graphTab" data-icon="flow">Fluxo de eventos</button>
+      <button class="docktab" id="errorsTab">Problemas</button>
+      <button id="collapse" title="Mostrar ou recolher painel" aria-label="Mostrar ou recolher painel"></button>
+    </div>
+    <div id="bottom"><div id="graph"></div><div id="errors" hidden></div></div>
+  </div>
+  <aside id="side" aria-label="Guia eSocial">
+    <div id="fox"><img alt="" src="{{base}}/bosque.webp"><span id="foxState"></span></div>
+    <div id="guide"></div>
+  </aside>
+</main>
+<footer><span id="mode"></span><span id="valid"></span><span class="grow"></span><span id="sel" aria-live="polite"></span><span id="theme" data-icon="leaf">Bosque</span><span id="language">XML</span></footer>
+<script nonce="{{nonce}}" src="{{base}}/cm.js"></script>
+<script nonce="{{nonce}}" src="{{base}}/explain.js"></script>
+<script nonce="{{nonce}}" src="{{base}}/tooltip.js"></script>
+<script nonce="{{nonce}}" src="{{base}}/report-model.js"></script>
+<script nonce="{{nonce}}" src="{{base}}/summary.js"></script>
+<script nonce="{{nonce}}" src="{{base}}/view.js"></script>
+</body></html>

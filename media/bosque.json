@@ -1,0 +1,93 @@
+{
+  "name": "Bosque · eSocial",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#112D30",
+    "editor.foreground": "#F0F4F1",
+    "editor.selectionBackground": "#234E58",
+    "editorCursor.foreground": "#63E6C3",
+    "editorLineNumber.foreground": "#ACC5C3",
+    "sideBar.background": "#102A2C",
+    "activityBar.background": "#0F2729",
+    "statusBar.background": "#0C2326",
+    "focusBorder": "#84DEBB",
+    "editorGroupHeader.tabsBackground": "#102A2C",
+    "tab.activeBackground": "#1C393B",
+    "panel.background": "#102A2C",
+    "list.activeSelectionBackground": "#31604B",
+    "sideBar.border": "#365658",
+    "activityBar.activeBorder": "#8CE6B3",
+    "activityBar.foreground": "#EBF6F4",
+    "activityBarBadge.background": "#8DE1AE",
+    "activityBarBadge.foreground": "#0C2523",
+    "titleBar.activeBackground": "#102A2C",
+    "titleBar.activeForeground": "#F0F4F1",
+    "titleBar.inactiveBackground": "#102A2C",
+    "titleBar.border": "#345455",
+    "statusBar.foreground": "#D7EEE8",
+    "statusBar.border": "#355254",
+    "tab.activeBorderTop": "#90E3B6",
+    "tab.inactiveBackground": "#112D30",
+    "panel.border": "#345455",
+    "panelTitle.activeBorder": "#8BDDB6",
+    "list.activeSelectionForeground": "#FFFFFF",
+    "list.hoverBackground": "#1D403F",
+    "button.background": "#8FDFAC",
+    "button.foreground": "#0C221B",
+    "button.hoverBackground": "#ABECBD",
+    "input.background": "#1B3638",
+    "input.foreground": "#F0F4F1",
+    "editorWidget.background": "#163334",
+    "textLink.foreground": "#9AEBC4"
+  },
+  "tokenColors": [
+    {
+      "scope": "entity.name.tag.xml",
+      "settings": {
+        "foreground": "#9AEBC7"
+      }
+    },
+    {
+      "scope": "entity.other.attribute-name.xml",
+      "settings": {
+        "foreground": "#D8C1E7"
+      }
+    },
+    {
+      "scope": "string.quoted.double.xml",
+      "settings": {
+        "foreground": "#F3C68D"
+      }
+    },
+    {
+      "scope": "comment",
+      "settings": {
+        "foreground": "#A3BBB9"
+      }
+    },
+    {
+      "scope": "keyword",
+      "settings": {
+        "foreground": "#D8C1E7"
+      }
+    },
+    {
+      "scope": "constant.numeric",
+      "settings": {
+        "foreground": "#F3C68D"
+      }
+    },
+    {
+      "scope": "string",
+      "settings": {
+        "foreground": "#90D6BB"
+      }
+    },
+    {
+      "scope": "entity.name.function",
+      "settings": {
+        "foreground": "#A3D3E8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs')
+const root=process.env.TEST_ROOT||process.cwd()
+const {tipFacts,tipBounds}=require(root+'/media/tooltip')
+const {analyze}=require(root+'/dist/domain')
+const {explainField}=require(root+'/media/explain')
+const xml=fs.readFileSync('dados/edicao/S1210_uma_linha.xml','utf8')
+const load=(input=xml,mask=true)=>analyze(input,1,{mask,tab:4,inspect:true,hints:true,fox:true,guides:true})
+test('Cartão do Id · campos estruturados, zeros à esquerda e dados mascarados',()=>{
+ const sample=xml.replace('2026090512000000001','2026110615215500001')
+ const info=explainField(load(sample),1,'Id')
+ const facts=tipFacts(info,'Id')
+ assert.equal(facts.title,'Identificador único do evento')
+ assert.deepEqual(facts.meta,['Obrigatório','Texto','36 caracteres'])
+ assert.deepEqual(facts.rows.map(row=>row[2]),['CNPJ mascarado','06/11/2026 às 15:21:55','00001'])
+ assert(facts.hasRule)
+ assert(!JSON.stringify(info).includes('12345678'))
+ assert.match(info.field.ruleNotes.REGRA_VALIDA_ID_EVENTO,/AAAAMMDD/)
+ const clear=explainField(load(sample,false),1,'Id')
+ assert.match(clear.identifier.inscription,/12345678000000/)
+})
+test('A interpretação do Id não presume CNPJ e identifica data impossível ou incompleta',()=>{
+ const cpf=xml.replace('ID112345678000000','ID212345678901000')
+ const id=explainField(load(cpf),1,'Id')
+ assert.equal(id.identifier.inscription,'CPF mascarado')
+ assert(!JSON.stringify(id).includes('12345678901'))
+ assert(id.checks.some(s=>s.includes('diferença')))
+ for(const stamp of ['20260230120000','20260101256000','20260101020060']){
+  const info=explainField(load(xml.replace('20260905120000',stamp)),1,'Id')
+  assert.equal(info.identifier.validTime,false)
+  assert.match(info.why,/inválida/)
+ }
+ const broken=explainField(load(xml.replace(/Id="[^"]*"/,'Id="quebrada"')),1,'Id')
+ assert(!broken.identifier);assert.equal(tipFacts(broken,'Id').rows.length,0)
+ assert(!JSON.stringify(broken).includes('quebrada'))
+})
+test('Namespace, atributo ausente do leiaute, informação sensível e campos de valor',()=>{
+ const m=load(xml.replace('<evtPgtos ','<evtPgtos desconhecido="particular" '))
+ const ns=explainField(m,0,'xmlns')
+ assert.deepEqual(tipFacts(ns,'xmlns').meta,['Namespace','URI'])
+ const unknown=explainField(m,1,'desconhecido')
+ assert(unknown.unsupported&&unknown.masked)
+ assert(!JSON.stringify(unknown).includes('particular'))
+ assert(!tipFacts(unknown,'desconhecido').hasRule)
+ const liq=explainField(m,18)
+ assert(tipFacts(liq).meta.includes('2 decimais'))
+ assert.match(liq.why,/6\.027,92/)
+ assert.equal(explainField(m,12).masked,true)
+})
+test('O ponteiro segue o campo, inverte para cima ou usa o painel inferior quando falta espaço',()=>{
+ const a={width:710,height:530}
+ const r=tipBounds(a,{left:230,right:253,top:30,bottom:55},570,355,null,280)
+ assert(!r.up);assert.equal(r.arrow+r.left,241.5)
+ assert(r.top>=55&&r.top+355<=a.height)
+ const b=tipBounds(a,{left:205,right:229,top:483,bottom:503},565,350,null,230)
+ assert(b.up);assert(b.top+350<483)
+ const s=tipBounds({width:375,height:195},{left:118,right:138,top:10,bottom:32},355,236,null,130)
+ assert(s.maxHeight>=236&&s.top+236<=325)
+})
+test('Cartão fixado respeita os limites da janela durante o arraste',()=>{
+ for(const [w,h] of [[320,380],[480,540],[768,480],[1366,768],[1920,1080]]){
+  const width=Math.min(w-16,562)
+  for(const x of [-100,1,w+700])for(const y of [-20,150,h+700]){
+   const r=tipBounds({width:w,height:h},{left:0,right:0,top:0,bottom:0},width,395,{x,y})
+   assert(r.left>=0&&r.left+width<=w)
+   assert(r.top>=0&&r.top+Math.min(r.maxHeight,395)<=h)
+  }
+ }
+})
