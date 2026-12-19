@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publicar a versão atual na Visual Studio Marketplace
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -83,6 +89,32 @@ jobs:
           path: "*.vsix"
           if-no-files-found: error
           retention-days: 14
+
+  publish:
+    name: Publicar na Visual Studio Marketplace
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: [quality, package]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Publicar extensão
+        run: npx @vscode/vsce publish --oidc
 
   mutation:
     name: Testes de mutação
