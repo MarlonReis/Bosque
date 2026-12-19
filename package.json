@@ -4,7 +4,7 @@
   "description": "Explore o XML do eSocial com a Foxy, confira pagamentos e demonstrativos, consulte campos e exporte o resumo para Excel ou PDF.",
   "version": "0.5.0",
   "icon": "media/foxy.png",
-  "publisher": "bosque-local",
+  "publisher": "Bosque",
   "license": "SEE LICENSE IN LICENSE.txt",
   "repository": {
     "type": "git",
@@ -327,7 +327,7 @@
     "@types/node": "22.14.0",
     "@types/vscode": "1.96.0",
     "@vscode/test-electron": "2.5.2",
-    "@vscode/vsce": "3.9.2",
+    "@vscode/vsce": "4.1.1",
     "playwright": "1.66.1",
     "typescript": "5.8.3"
   }
