@@ -112,7 +112,7 @@ Pesquise `esocialExplorer` nas configurações. Ajuste guias, dicas, mascote est
 
 ## Desenvolvimento
 
-Abra a pasta do código-fonte com Node.js 24 e Python 3 instalados. O editor e o parser vêm empacotados localmente, com versões e hashes em `scripts/vendor.sha256`. Use `npm run compile` e F5. O build local remove anotações TypeScript com a API do Node. O verificador de tipos é separado. Rode `npm install` para as ferramentas de desenvolvimento e gere o lockfile no ambiente com acesso ao registro. A compilação local e os testes de domínio não exigem essas ferramentas.
+Abra a pasta do código-fonte com Node.js 24 e Python 3 instalados. O editor e o parser vêm empacotados localmente, com versões e hashes em `scripts/vendor.sha256`. Use `npm run compile` e F5. O build local remove anotações TypeScript com a API do Node. O verificador de tipos é separado. Rode `npm ci` para instalar exatamente as ferramentas registradas no lockfile. A compilação local e os testes de domínio não exigem essas ferramentas.
 
 | Comando | Finalidade |
 | --- | --- |
@@ -120,7 +120,7 @@ Abra a pasta do código-fonte com Node.js 24 e Python 3 instalados. O editor e o
 | `npm run compile` | Gerar JavaScript local a partir de src |
 | `npm run typecheck` | Verificar tipos com TypeScript estrito após instalar dependências |
 | `npm run lint` | Conferir sintaxe, manifesto e padrões de segurança do projeto |
-| `npm test` | Testar domínio, ponte simulada e validador local, com Java disponível |
+| `npm test` | Testar domínio, ponte simulada e validador local, exigindo 100% de cobertura de linhas nos módulos centrais |
 | `npm run bench` | Medir processamento e busca por intervalo em entradas compactadas |
 | `npm run test:ui` | Rodar Playwright após instalar Chromium com `npx playwright install chromium` ou definir CHROMIUM_PATH |
 | `npm run test:host` | Executar o teste do Extension Development Host. VSCODE_EXECUTABLE_PATH permite indicar o executável local |

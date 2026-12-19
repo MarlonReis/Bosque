@@ -92,6 +92,11 @@ test('BOM, atributo multilinha, nome repetido, comentário, vazio, CDATA e espa�
 test('Assinatura pelo namespace e diferenças UTF-16',()=>{
  assert(parse('<r><d:Signature xmlns:d="http://www.w3.org/2000/09/xmldsig#"/></r>').signed)
  assert(!parse('<r><Signature/></r>').signed)
+ const model=X.read('<r/>')
+ assert.equal(X.at(model.nodes,-1),-1)
+ const malformed='<r>'
+ assert.deepEqual(X.project(malformed,X.read(malformed)),{text:malformed,ranges:X.read(malformed).nodes.map(({start,open,close,end})=>({start,open,close,end})),offsets:[{src:0,dst:0}]})
+ assert.deepEqual(X.project('',X.read('')),{text:'',ranges:[],offsets:[{src:0,dst:0}]})
  for(const [before,after] of [['☘️🌾','☘️🌿'],['ac','abc'],['abc','ac'],['a\r\nc','a\r\nbc'],['','á']]){
   const d=X.difference(before,after);assert.equal(before.slice(0,d.a)+d.text+before.slice(d.b),after)
  }

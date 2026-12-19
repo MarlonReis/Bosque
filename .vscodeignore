@@ -8,4 +8,5 @@ src/**
 release/**
 node_modules/**
 .git/**
+.github/**
 tsconfig.json
