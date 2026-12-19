@@ -311,7 +311,8 @@
     "vscode:prepublish": "npm run compile",
     "typecheck": "tsc --noEmit",
     "lint": "node scripts/lint.cjs",
-    "test": "npm run compile && node --experimental-test-coverage --test-coverage-include=dist/domain.js --test-coverage-include=dist/knowledge.js --test-coverage-include=dist/schema.js --test-coverage-include=dist/worker.js --test-coverage-include=dist/xml.js --test-coverage-lines=100 --test test/*.test.cjs",
+    "test": "npm run compile && node --experimental-test-coverage --test-coverage-include=dist/core.js --test-coverage-include=dist/domain.js --test-coverage-include=dist/knowledge.js --test-coverage-include=dist/schema.js --test-coverage-include=dist/worker.js --test-coverage-include=dist/xml.js --test-coverage-lines=100 --test test/*.test.cjs",
+    "test:mutation": "npm run compile && stryker run",
     "test:ui": "npm run compile && node test/ui.cjs",
     "test:host": "npm run compile && node test/host-run.cjs",
     "package": "npm run compile && vsce package --no-dependencies --allow-missing-repository",
@@ -321,6 +322,8 @@
     "preview": "npm run compile && node scripts/preview.cjs"
   },
   "devDependencies": {
+    "@stryker-mutator/core": "10.2.0",
+    "@stryker-mutator/tap-runner": "10.2.0",
     "@types/node": "22.14.0",
     "@types/vscode": "1.96.0",
     "@vscode/test-electron": "2.5.2",

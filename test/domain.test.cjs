@@ -97,8 +97,61 @@ test('Assinatura pelo namespace e diferenças UTF-16',()=>{
  const malformed='<r>'
  assert.deepEqual(X.project(malformed,X.read(malformed)),{text:malformed,ranges:X.read(malformed).nodes.map(({start,open,close,end})=>({start,open,close,end})),offsets:[{src:0,dst:0}]})
  assert.deepEqual(X.project('',X.read('')),{text:'',ranges:[],offsets:[{src:0,dst:0}]})
+ assert.equal(X.attr(model.nodes[0],'Id'),'')
+ assert.equal(X.attr(undefined,'Id'),'')
+ assert.deepEqual(X.pathOf(model.nodes,0).map(n=>n.local),['r'])
+ assert.equal(X.at(model.nodes,0),0)
+ assert.equal(X.at(model.nodes,model.nodes[0].end),-1)
+ assert.equal(X.translate([{src:0,dst:10},{src:5,dst:20}],3),13)
+ assert.equal(X.translate([{src:0,dst:10},{src:5,dst:20}],13,true),3)
+ assert.equal(X.translate([],3),0)
+ const projected=X.project('<a><b>1</b><c/></a>',X.read('<a><b>1</b><c/></a>'),'  ')
+ assert(projected.text.includes('\n'))
+ assert(projected.offsets.length)
+ assert(X.project('<a xml:space="preserve"><b> x </b></a>',X.read('<a xml:space="preserve"><b> x </b></a>')).text.includes(' x '))
+ assert.deepEqual(X.project('<a/>',X.read('<a/><b/>')),X.project('<a/>',X.read('<a/><b/>')))
  for(const [before,after] of [['☘️🌾','☘️🌿'],['ac','abc'],['abc','ac'],['a\r\nc','a\r\nbc'],['','á']]){
   const d=X.difference(before,after);assert.equal(before.slice(0,d.a)+d.text+before.slice(d.b),after)
+ }
+ assert.equal(X.difference('a\r\nb','a\r\nxb').text,'x')
+ assert.equal(X.difference('\ud83c\udf40x','\ud83c\udf41x').text,'\ud83c\udf41')
+ assert.equal(X.difference('abc','abd').text,'d')
+})
+test('Parser XML · fronteiras, projeção e diferenças UTF-16',()=>{
+ for(const raw of ['', '<r/>tail', '<r/><s/>', '<r a="1" a="2"/>', '<r>&amp;', '<r>\u0001</r>', '<!DOCTYPE r [<!ENTITY x "y">]><r/>', '<r><b></r>', '<r xmlns="http://www.w3.org/2001/XInclude"/>']){
+  const m=X.read(raw)
+  if(!m.nodes.length)assert(m.issues.length,raw)
+ }
+ const edge=X.read('<r a="1" b=\'2\'><b>texto</b><c/><d><![CDATA[x]]></d></r>')
+ assert.equal(edge.nodes[0].attrs.length,2)
+ assert.equal(edge.nodes.find(n=>n.local==='b').value,'texto')
+ assert.equal(edge.nodes.find(n=>n.local==='d').value,'x')
+ assert.equal(edge.nodes.find(n=>n.local==='c').self,true)
+ assert.equal(X.pathOf(edge.nodes,edge.nodes.find(n=>n.local==='b').id).map(n=>n.local).join('/'),'r/b')
+ assert.equal(X.at(edge.nodes,edge.nodes[0].start),0)
+ assert.equal(X.at([],0),-1)
+ assert.equal(X.at(edge.nodes,edge.nodes[0].close+1),0)
+ assert.equal(X.at(edge.nodes,edge.nodes[0].end),-1)
+ const projected=X.project('<r>\r\n  <b>x</b>\r\n  <c/>\r\n</r>',edge,'\t')
+ assert(projected.text.includes('\r\n'))
+ assert(projected.offsets[0].src===0)
+ assert(projected.ranges.length)
+ const preserve=X.project('<r xml:space="preserve">  <b> x </b>  </r>',X.read('<r xml:space="preserve">  <b> x </b>  </r>'))
+ assert(preserve.text.includes('  <b> x </b>'))
+ const mixed=X.project('<r>  texto  <b>x</b></r>',X.read('<r>  texto  <b>x</b></r>'))
+ assert.equal(mixed.text,'<r>  texto  <b>x</b></r>')
+ assert.equal(X.project('<r/>',X.read('<r/>')).text,'<r/>')
+ assert.equal(X.translate([],0),0)
+ assert.equal(X.translate([{src:10,dst:100},{src:20,dst:200}],15),105)
+ assert.equal(X.translate([{src:10,dst:100},{src:20,dst:200}],150,true),20)
+ assert.equal(X.translate([{src:10,dst:100}],5,true),0)
+ for(const [before,after] of [
+  ['ab','ab'],['a',''],['','a'],['ab','ac'],['abc','axc'],['a\r\nb','a\r\nb'],['a\nb','a\nxb'],
+  ['\ud83c\udf40','\ud83c\udf41'],['A\ud83c\udf40B','A\ud83c\udf41B'],['\ud83d\ude80x','\ud83d\ude80y'],
+  ['ab','ba'],['abc','xbc'],['xbc','abc'],['abcde','abXde'],['a\rbc','a\rxbc'],['a\r\nc','a\rbc']
+ ]){
+  const d=X.difference(before,after)
+  assert.equal(before.slice(0,d.a)+d.text+before.slice(d.b),after)
  }
 })
 test('JAXP · XSD de controle, tipo externo, formato inválido e ausência',async()=>{
