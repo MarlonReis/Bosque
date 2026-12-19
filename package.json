@@ -6,6 +6,10 @@
   "icon": "media/foxy.png",
   "publisher": "bosque-local",
   "license": "SEE LICENSE IN LICENSE.txt",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MarlonReis/Bosque.git"
+  },
   "engines": {
     "vscode": "^1.96.0"
   },
@@ -307,7 +311,7 @@
     "vscode:prepublish": "npm run compile",
     "typecheck": "tsc --noEmit",
     "lint": "node scripts/lint.cjs",
-    "test": "npm run compile && node --test test/*.test.cjs",
+    "test": "npm run compile && node --experimental-test-coverage --test-coverage-include=dist/domain.js --test-coverage-include=dist/knowledge.js --test-coverage-include=dist/schema.js --test-coverage-include=dist/worker.js --test-coverage-include=dist/xml.js --test-coverage-lines=100 --test test/*.test.cjs",
     "test:ui": "npm run compile && node test/ui.cjs",
     "test:host": "npm run compile && node test/host-run.cjs",
     "package": "npm run compile && vsce package --no-dependencies --allow-missing-repository",
@@ -320,8 +324,8 @@
     "@types/node": "22.14.0",
     "@types/vscode": "1.96.0",
     "@vscode/test-electron": "2.5.2",
-    "@vscode/vsce": "3.3.2",
-    "playwright": "1.51.1",
+    "@vscode/vsce": "3.9.2",
+    "playwright": "1.66.1",
     "typescript": "5.8.3"
   }
 }
