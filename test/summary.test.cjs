@@ -13,7 +13,10 @@ test('Resumo · ícone Foxy no manifesto e recursos da marca presentes no pacote
   const b=fs.readFileSync(root+'/media/'+name+'.png')
   assert.equal(b.toString('ascii',1,4),'PNG')
   assert(b.readUInt32BE(16)>=128)
-  if(name==='foxy')assert.equal(b.readUInt32BE(16),b.readUInt32BE(20))
+  if(name==='foxy'){
+   assert.equal(b.readUInt32BE(16),b.readUInt32BE(20))
+   assert(b.length<=1024*1024)
+  }
  }
 })
 test('Resumo · duas ocorrências, uma pessoa, centavos, competência e estado XSD',()=>{
