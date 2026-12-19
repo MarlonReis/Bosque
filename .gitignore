@@ -5,3 +5,5 @@ dist/
 release/
 *.vsix
 *.log
+.stryker-tmp/
+reports/

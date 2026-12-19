@@ -3,7 +3,8 @@
 [![CI](https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/MarlonReis/Bosque/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/MarlonReis/Bosque/actions/workflows/codeql.yml)
 [![Cobertura das linhas centrais](https://img.shields.io/badge/core_lines-100%25-brightgreen)](https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml)
-[![Testes](https://img.shields.io/badge/tests-43_passing-success)](https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml)
+[![Mutação do núcleo](https://img.shields.io/badge/mutation_core-100%25-brightgreen)](https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml)
+[![Testes](https://img.shields.io/badge/tests-45_passing-success)](https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml)
 [![Dependências de produção](https://img.shields.io/badge/prod_audit-0_vulnerabilities-brightgreen)](https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml)
 [![VS Code](https://img.shields.io/badge/VS_Code-%3E%3D1.96-blue)](https://code.visualstudio.com/)
 [![Node.js](https://img.shields.io/badge/Node.js-24-339933)](https://nodejs.org/)
@@ -130,6 +131,7 @@ Abra a pasta do código-fonte com Node.js 24 e Python 3 instalados. O editor e o
 | `npm run typecheck` | Verificar tipos com TypeScript estrito após instalar dependências |
 | `npm run lint` | Conferir sintaxe, manifesto e padrões de segurança do projeto |
 | `npm test` | Testar domínio, ponte simulada e validador local, exigindo 100% de cobertura de linhas nos módulos centrais |
+| `npm run test:mutation` | Executar Stryker no núcleo financeiro, exigindo 100% de mutantes mortos |
 | `npm run bench` | Medir processamento e busca por intervalo em entradas compactadas |
 | `npm run test:ui` | Rodar Playwright após instalar Chromium com `npx playwright install chromium` ou definir CHROMIUM_PATH |
 | `npm run test:host` | Executar o teste do Extension Development Host. VSCODE_EXECUTABLE_PATH permite indicar o executável local |

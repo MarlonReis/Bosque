@@ -2,6 +2,7 @@ import { read, attr, project, pathOf } from './xml'
 import { lookup, includeNode } from './knowledge'
 import type { Book } from './knowledge'
 import type { Elm, Issue } from './xml'
+import * as core from './core'
 export const catalog:Record<string,[string,string]>={
  evtToxic:['S-2221','Exame toxicológico de motorista profissional'],
  evtCdBenefIn:['S-2400','Beneficiário de ente público · cadastro'],evtCdBenefAlt:['S-2405','Beneficiário de ente público · alteração'],
@@ -32,6 +33,8 @@ export const catalog:Record<string,[string,string]>={
  evtIrrf:['S-5012','IRRF consolidado'],evtFGTS:['S-5013','FGTS consolidado']
 }
 export const source:Record<string,string>={'1':'S-1200','2':'S-2299','3':'S-2399','4':'S-1202','5':'S-1207'}
+export function cents(s:string){return core.cents(s)}
+export function money(v:bigint){return core.money(v)}
 const short:Record<string,string>={'S-1200':'Remuneração','S-1202':'Servidor RPPS','S-1207':'Benefícios','S-2299':'Desligamento','S-2399':'Término TSVE','S-1210':'Pagamentos','S-1000':'Empregador','S-1299':'Fechamento','S-5002':'IRRF individual','S-5012':'IRRF consolidado','S-5011':'Contribuições','S-5013':'FGTS consolidado','S-1298':'Reabertura','S-3000':'Exclusão'}
 const common:Record<string,string[]>={
  eSocial:['Documento eSocial','O namespace identifica a família do leiaute. A revisão aplicável depende do pacote de esquemas.'],
@@ -69,12 +72,6 @@ const paymentHelp:Record<string,string[]>={
 const attrs={xmlns:'Identifica o esquema XML e a família do leiaute.',Id:'Identificador único deste evento.'}
 export type Options={tab:number,spaces?:boolean,mask:boolean,fox:boolean,hints:boolean,guides:boolean,inspect:boolean}
 export type Additions={label:string,events:Record<string,[string,string]>,fields:Record<string,string[]>}
-export function cents(s:string){
- if(!/^\d{1,24}(?:\.\d{1,2})?$/.test(s))return null
- const [whole,frac='']=s.split('.')
- return BigInt(whole)*100n+BigInt(frac.padEnd(2,'0'))
-}
-export function money(v:bigint){return 'R$ '+(v/100n).toLocaleString('pt-BR')+','+String(v%100n).padStart(2,'0')}
 export function get(nodes:Elm[],n:Elm|undefined,route:string):Elm|undefined{
  for(const name of route.split('/')){
    if(!n)return
