@@ -37,6 +37,18 @@ metadata=f'''<?xml version="1.0" encoding="utf-8"?>
 </Assets></PackageManifest>'''
 ct={'png':'image/png','json':'application/json','js':'application/javascript','md':'text/markdown','txt':'text/plain','class':'application/java-vm','java':'text/plain','svg':'image/svg+xml','css':'text/css','webp':'image/webp','html':'text/html','vsixmanifest':'text/xml'}
 types='<?xml version="1.0" encoding="utf-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+''.join(f'<Default Extension="{a}" ContentType="{b}"/>' for a,b in ct.items())+'</Types>'
+import re
+def readme_links(text):
+ """Converte links relativos do README em URLs do GitHub, como o vsce faz, para a página da extensão."""
+ repo=p.get('repository',{}); repo=repo.get('url','') if isinstance(repo,dict) else repo
+ base=repo.removesuffix('.git').rstrip('/')
+ if not base.startswith('https://github.com/'):return text
+ def fix(path):
+  if re.match(r'^(?:[a-z]+:|#|//)',path,re.I):return path
+  kind='raw' if re.search(r'\.(?:png|gif|jpe?g|webp)$',path.split('#')[0],re.I) else 'blob'
+  return f'{base}/{kind}/HEAD/'+path.removeprefix('./')
+ text=re.sub(r'(\]\()([^)\s]+)',lambda m:m.group(1)+fix(m.group(2)),text)
+ return re.sub(r'(src=")([^"]+)',lambda m:m.group(1)+fix(m.group(2)),text)
 files=[Path(a) for a in ('package.json','README.md','LICENSE.txt','THIRD_PARTY.md')]
 for folder in ('vendor','media','dist'):
  files.extend(sorted(a for a in Path(folder).rglob('*') if a.is_file() and not a.is_symlink()))
@@ -49,7 +61,9 @@ with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
  add('extension.vsixmanifest',metadata)
  for f in files:
   assert f.suffix[1:] in ct
-  add('extension/'+f.as_posix(),f.read_bytes())
+  data=f.read_bytes()
+  if f.name=='README.md':data=readme_links(data.decode('utf-8')).encode('utf-8')
+  add('extension/'+f.as_posix(),data)
 with zipfile.ZipFile(dest) as z:
  assert z.testzip() is None
  tree=ET.fromstring(z.read('extension.vsixmanifest'))

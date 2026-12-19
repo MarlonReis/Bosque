@@ -10,6 +10,25 @@
     "type": "git",
     "url": "https://github.com/MarlonReis/Bosque.git"
   },
+<<<<<<< HEAD
+=======
+  "homepage": "https://github.com/MarlonReis/Bosque#readme",
+  "bugs": {
+    "url": "https://github.com/MarlonReis/Bosque/issues"
+  },
+  "keywords": [
+    "esocial",
+    "xml",
+    "folha de pagamento",
+    "S-1210",
+    "S-1200",
+    "xsd"
+  ],
+  "galleryBanner": {
+    "color": "#12302a",
+    "theme": "dark"
+  },
+>>>>>>> b330d2b (doc: change the doc)
   "engines": {
     "vscode": "^1.96.0"
   },
@@ -315,7 +334,7 @@
     "test:mutation": "npm run compile && stryker run",
     "test:ui": "npm run compile && node test/ui.cjs",
     "test:host": "npm run compile && node test/host-run.cjs",
-    "package": "npm run compile && vsce package --no-dependencies --allow-missing-repository",
+    "package": "npm run compile && vsce package --no-dependencies",
     "package:offline": "npm run compile && python3 scripts/package.py",
     "catalog": "node scripts/import.cjs",
     "bench": "node test/bench.cjs",
