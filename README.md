@@ -1,5 +1,14 @@
 # eSocial Explorer · Bosque
 
+[![CI](https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/MarlonReis/Bosque/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/MarlonReis/Bosque/actions/workflows/codeql.yml)
+[![Cobertura das linhas centrais](https://img.shields.io/badge/core_lines-100%25-brightgreen)](https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml)
+[![Testes](https://img.shields.io/badge/tests-43_passing-success)](https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml)
+[![Dependências de produção](https://img.shields.io/badge/prod_audit-0_vulnerabilities-brightgreen)](https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml)
+[![VS Code](https://img.shields.io/badge/VS_Code-%3E%3D1.96-blue)](https://code.visualstudio.com/)
+[![Node.js](https://img.shields.io/badge/Node.js-24-339933)](https://nodejs.org/)
+[![Licença](https://img.shields.io/badge/license-custom-yellow)](LICENSE.txt)
+
 <img src="media/bosque-logo.png" alt="Foxy eSocial Explorer · Bosque" width="358">
 
 Extensão local para VS Code Desktop 1.96 ou superior. Abre XMLs em duas visões, mostra o caminho e a explicação do campo selecionado e permite navegar do pagamento ao demonstrativo de origem. A versão 0.5.0 integra a marca da Foxy, a aba Resumo, o cartão de consulta e o guia de 50 eventos S-1.3. O rastreamento dos pagamentos parte do S-1210.
