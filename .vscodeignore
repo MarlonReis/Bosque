@@ -11,3 +11,11 @@ node_modules/**
 .github/**
 tsconfig.json
 images/**
+.stryker-tmp/**
+reports/**
+lcov.info
+Claude outputs/**
+.gitignore
+.gitattributes
+stryker.conf.json
+package-lock.json

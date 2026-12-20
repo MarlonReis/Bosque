@@ -1,5 +1,5 @@
 param(
- [string]$Pacote=(Join-Path $PSScriptRoot '..\release\esocial-explorer-0.5.0.vsix')
+ [string]$Pacote=(Join-Path $PSScriptRoot '..\release\esocial-explorer-0.5.1.vsix')
 )
 $ErrorActionPreference='Stop'
 $Pacote=(Resolve-Path -LiteralPath $Pacote).Path

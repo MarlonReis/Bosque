@@ -22,12 +22,12 @@ A exportação funciona localmente e aceita até 50.000 registros por arquivo. C
 
 ## Instalar e abrir
 
-1. No VS Code, pressione Ctrl+Shift+P e execute **Extensões — Instalar do VSIX...** ou **Extensions: Install from VSIX...**. Selecione o pacote recebido. Caso prefira o terminal, use `code --install-extension esocial-explorer-0.5.0.vsix`.
+1. No VS Code, pressione Ctrl+Shift+P e execute **Extensões — Instalar do VSIX...** ou **Extensions: Install from VSIX...**. Selecione o pacote recebido. Caso prefira o terminal, use `code --install-extension esocial-explorer-0.5.1.vsix`.
 2. Se o VS Code solicitar uma recarga, recarregue a janela. Abra um XML do eSocial e clique em **Abrir no Bosque** acima da primeira linha ou na barra de status. Se preferir, clique com o botão direito na aba e escolha **Reabrir editor com… → eSocial Explorer · Bosque**. A ação **Abrir no eSocial Explorer** também fica na paleta de comandos.
 3. Para testar sem dados reais, abra a pasta `dados/vinculos` incluída no código-fonte e escolha `pagamento.xml`. Essa pasta contém uma origem compatível e quatro candidatas com chaves diferentes. A localização de um arquivo não comprova seu envio ao eSocial.
 4. Para aplicar a paleta externa, use **Preferências → Tema de Cores → Bosque · eSocial**. O painel usa suas próprias cores. Você pode manter qualquer outro tema no restante do VS Code.
 
-O pacote é para instalação local. A versão 0.5.0 atualiza a anterior pelo mesmo identificador. O editor padrão dos demais arquivos XML é preservado.
+O pacote é para instalação local. A versão 0.5.1 atualiza a anterior pelo mesmo identificador. O editor padrão dos demais arquivos XML é preservado.
 
 ## Entender um valor no XML
 
@@ -64,7 +64,7 @@ O título do arquivo e a alternância entre Código e Resumo ficam no centro. A 
 
 O exemplo em `dados/edicao/S1210_uma_linha.xml` mostra duas ocorrências de `infoPgto`. No recuo padrão, confira as linhas 16 a 22 e 23 a 29. O total líquido é R$ 7.587,29. Clique no segundo demonstrativo, na guia tracejada ou em uma tag para sincronizar a seleção. Em **Resumo**, escolha uma linha e clique em **Ver trecho no XML** para selecionar o bloco. Clique no código de origem para procurar o documento relacionado.
 
-O arquivo `release/Bosque-0.5.0.html`, incluído no ZIP, usa a mesma interface com dois documentos sintéticos de leitura. Abra o HTML no navegador, teste **Abrir S-1200** e use **Voltar** para retornar ao pagamento. As funções de edição, validação e pesquisa na pasta estão disponíveis na extensão instalada.
+O arquivo `release/Bosque-0.5.1.html`, incluído no ZIP, usa a mesma interface com dois documentos sintéticos de leitura. Abra o HTML no navegador, teste **Abrir S-1200** e use **Voltar** para retornar ao pagamento. As funções de edição, validação e pesquisa na pasta estão disponíveis na extensão instalada.
 
 Para dar mais espaço ao XML, você pode ocultar a barra lateral nativa do VS Code com Ctrl+B. A partir de 900 pixels úteis, a aba do Bosque exibe os três painéis. Em larguras menores, o ícone à esquerda da aba abre as árvores. Abaixo de 720 pixels, o ícone à direita abre o guia. A barra entre o editor e o fluxo aceita arraste e as setas acima e abaixo com foco. Um clique duplo restaura a altura automática.
 

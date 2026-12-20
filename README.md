@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="Versão" src="https://img.shields.io/badge/vers%C3%A3o-0.5.0-6fdc9f?style=flat-square">
+  <img alt="Versão" src="https://img.shields.io/badge/vers%C3%A3o-0.5.1-6fdc9f?style=flat-square">
   <img alt="VS Code" src="https://img.shields.io/badge/VS%20Code-%E2%89%A5%201.96-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white">
   <img alt="Leiaute" src="https://img.shields.io/badge/leiaute-S--1.3%20%C2%B7%20NT%2005%2F2025-f5a524?style=flat-square">
   <img alt="Privacidade" src="https://img.shields.io/badge/processamento-100%25%20local-2f6f55?style=flat-square">
@@ -68,11 +68,11 @@ O bloco selecionado fica destacado, as dicas aparecem ao lado das tags e o fluxo
 
 ### 1. Instale
 
-- **Pelo VSIX:** `Ctrl+Shift+P` → **Extensions: Install from VSIX...** e escolha o arquivo `esocial-explorer-0.5.0.vsix`.
+- **Pelo VSIX:** `Ctrl+Shift+P` → **Extensions: Install from VSIX...** e escolha o arquivo `esocial-explorer-0.5.1.vsix`.
 - **Pelo terminal:**
 
   ```bash
-  code --install-extension esocial-explorer-0.5.0.vsix
+  code --install-extension esocial-explorer-0.5.1.vsix
   ```
 
 ### 2. Abra um XML do eSocial
