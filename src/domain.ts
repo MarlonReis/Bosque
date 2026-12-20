@@ -110,10 +110,10 @@ function relations(code:string,title:string,payments:Pay[],flags:string[]){
   steps.push([first],from,[current],[last])
  }else{
   const before=code==='S-5002'?['S-1210']:['S-5012','S-5011','S-5013','S-1298'].includes(code)?['S-1299']:Object.values(source).includes(code)?['S-1000']:[]
-  const after=code==='S-1200'?['S-1210','S-5001','S-5003']:Object.values(source).includes(code)?['S-1210']:code==='S-1299'?['S-5011','S-5012','S-5013']:code==='S-1298'?['S-1299']:[]
+  const after=Object.values(source).includes(code)?['S-1210']:code==='S-1299'?['S-5011','S-5012','S-5013']:code==='S-1298'?['S-1299']:[]
   if(before.length)steps.push(groups['Origem prevista']=before.map(c=>row(c)))
   steps.push(groups['Evento atual']=[current])
-  if(after.length)steps.push(groups[code==='S-1299'?'Retornos previstos':'Etapa possível']=after.filter(c=>code!=='S-1200'||c==='S-1210').map(c=>row(c)))
+  if(after.length)steps.push(groups[code==='S-1299'?'Retornos previstos':'Etapa possível']=after.map(c=>row(c)))
   if(code==='S-1200')groups['Retornos possíveis']=[row('S-5001','Contribuições sociais'),row('S-5003','FGTS individual')]
  }
  if(flags.length)groups['Situação informada']=flags.map(f=>[code,f])
@@ -133,7 +133,7 @@ export function analyze(text:string,version:number,options:Options,extra?:Additi
  const warn=(n:Elm,message:string)=>issues.push({at:n.start,kind:'Regra local',message})
  for(const n of nodes){
   const info=identify(n,extra)
-  if(!info||n.end<0||n.parent<0||nodes[n.parent].local!=='eSocial'||nodes[n.parent].ns!==n.ns)continue
+  if(!info||n.end===-1||n.parent<0||nodes[n.parent].local!=='eSocial'||nodes[n.parent].ns!==n.ns)continue
   const code=info.code
   if(info.version==='S-1.3'){
    guide.index[n.parent]='eSocial'
@@ -154,7 +154,8 @@ export function analyze(text:string,version:number,options:Options,extra?:Additi
     else total+=amt
     if(!source[tp]||!Object.hasOwn(source,tp))warn(get(nodes,block,'tpPgto')||block,'Origem desconhecida. Confira tpPgto no leiaute aplicável.')
     if(!dm||!ref)warn(block,'Vínculo incompleto. Confira ideDmDev e perRef.')
-    if(!/^\d{4}-\d\d-\d\d$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)
+    // A volta pelo formato ISO exige exatamente AAAA-MM-DD e uma data existente.
+    if(!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)
       warn(get(nodes,block,'dtPgto')||block,'Confira a data de pagamento.')
     else if(period&&date.slice(0,7)!==period&&!['2','4','22'].includes(v('ideEvento/procEmi')))issues.push({at:block.start,kind:'Conferência',warning:true,message:'Confira dtPgto e perApur. Os meses diferem.'})
     payments.push({id:block.id,seq:payments.length+1,tp,source:Object.hasOwn(source,tp)?source[tp]:'',dm,ref,date:date.split('-').reverse().join('/'),amount:amt===null?'Indisponível':money(amt)})
@@ -175,17 +176,16 @@ export function analyze(text:string,version:number,options:Options,extra?:Additi
   }
   events.push({...info,id:n.id,env,month:month(period||ref),period,ref,key,demos,uid:attr(n,'Id'),prior:v('ideEvento/nrRecibo'),removed:v('infoExclusao/nrRecEvt'),base:v('ideEvento/nrRecArqBase'),payments,total:payments.length>missing?money(total):'Sem valores',missing,...relations(code,info.title,payments,flags)})
   help[n.id]=[info.code,info.code==='S-1210'?'Informa quando e quanto o beneficiário recebeu. Cada pagamento aponta para o demonstrativo de origem.':info.title]
-  if(n.parent>=0)help[n.parent]=common.eSocial
+  help[n.parent]=common.eSocial
   for(let j=n.id+1;j<nodes.length&&nodes[j].start<n.end;j++){
     const c=nodes[j]
-    if(c.ns!==n.ns)continue
     const ancestors=pathOf(nodes,j).slice(n.level)
     if(ancestors.some(a=>a.ns!==n.ns))continue
     const path=ancestors.map(x=>x.local).join('/')
     if(info.version==='S-1.3')includeNode(guide,c,path,n.ns,extra?.fields,book)
     const detail=extra?.fields[n.ns+'|'+path]
     let doc=info.version==='S-1.3'?common[c.local]:undefined
-    if((c.local==='nrInsc'||c.local==='tpInsc')&&nodes[c.parent]?.local!=='ideEmpregador')doc=undefined
+    if((c.local==='nrInsc'||c.local==='tpInsc')&&nodes[c.parent].local!=='ideEmpregador')doc=undefined
     if(code==='S-1210'&&info.version==='S-1.3'&&(path.includes('/ideBenef/infoPgto/')||['evtPgtos/ideBenef/infoPgto','evtPgtos/ideEvento/perApur','evtPgtos/infoIRComplem'].includes(path)))doc=paymentHelp[c.local]||doc
     if(!Array.isArray(doc))doc=undefined
     if(!doc&&guide.fields[path]&&info.version==='S-1.3')doc=[guide.fields[path].title]

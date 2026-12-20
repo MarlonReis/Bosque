@@ -2,21 +2,7 @@
   <img src="media/bosque-logo.png" alt="Foxy, mascote do eSocial Explorer · Bosque" width="300">
 </p>
 
-<<<<<<< HEAD
-[![CI](https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/MarlonReis/Bosque/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/MarlonReis/Bosque/actions/workflows/codeql.yml)
-[![Cobertura das linhas centrais](https://img.shields.io/badge/core_lines-100%25-brightgreen)](https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml)
-[![Mutação do núcleo](https://img.shields.io/badge/mutation_core-100%25-brightgreen)](https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml)
-[![Testes](https://img.shields.io/badge/tests-45_passing-success)](https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml)
-[![Dependências de produção](https://img.shields.io/badge/prod_audit-0_vulnerabilities-brightgreen)](https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml)
-[![VS Code](https://img.shields.io/badge/VS_Code-%3E%3D1.96-blue)](https://code.visualstudio.com/)
-[![Node.js](https://img.shields.io/badge/Node.js-24-339933)](https://nodejs.org/)
-[![Licença](https://img.shields.io/badge/license-custom-yellow)](LICENSE.txt)
-
-<img src="media/bosque-logo.png" alt="Foxy eSocial Explorer · Bosque" width="358">
-=======
 <h1 align="center">eSocial Explorer · Bosque</h1>
->>>>>>> b330d2b (doc: change the doc)
 
 <p align="center">
   <strong>Leia, confira e entenda XMLs do eSocial direto no VS Code.</strong><br>
@@ -28,6 +14,16 @@
   <img alt="VS Code" src="https://img.shields.io/badge/VS%20Code-%E2%89%A5%201.96-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white">
   <img alt="Leiaute" src="https://img.shields.io/badge/leiaute-S--1.3%20%C2%B7%20NT%2005%2F2025-f5a524?style=flat-square">
   <img alt="Privacidade" src="https://img.shields.io/badge/processamento-100%25%20local-2f6f55?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/MarlonReis/Bosque/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/MarlonReis/Bosque/actions/workflows/codeql.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml"><img alt="Cobertura do núcleo: linhas, ramos e funções" src="https://img.shields.io/badge/core_coverage-100%25-brightgreen"></a>
+  <a href="https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml"><img alt="Mutação do núcleo" src="https://img.shields.io/badge/mutation_core-100%25-brightgreen"></a>
+  <a href="https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml"><img alt="Testes" src="https://img.shields.io/badge/tests-69_passing-success"></a>
+  <a href="https://github.com/MarlonReis/Bosque/actions/workflows/ci.yml"><img alt="Dependências de produção" src="https://img.shields.io/badge/prod_audit-0_vulnerabilities-brightgreen"></a>
+  <a href="LICENSE.txt"><img alt="Licença" src="https://img.shields.io/badge/license-custom-yellow"></a>
 </p>
 
 <p align="center">
@@ -116,48 +112,6 @@ No macOS, use `Cmd` no lugar de `Ctrl`. Todos os comandos também estão na pale
 
 ## 📑 Eventos com resumo detalhado
 
-<<<<<<< HEAD
-## Escopo financeiro e de navegação
-
-O resumo soma em centavos inteiros os valores líquidos presentes em cada ocorrência. Um valor ausente ou inválido deixa o subtotal parcial. Com o exemplo, o total líquido é R$ 7.587,29. Esse número não representa imposto. A visão do fluxo distingue pagamentos, eventos de origem, fechamento e retornos previstos.
-
-A localização dos demonstrativos considera ambiente, inscrição, pessoa, período e identificador. O filtro de desligamento usa o mês da data correspondente. Não se utiliza o período interno de diferenças retroativas como substituto automático do período do demonstrativo. Uma referência de retificação ou exclusão sinaliza uma ocorrência para conferência. A extensão não determina sozinha a vigência jurídica de um evento nem a ordem completa dos recibos.
-
-## Esquemas e validação
-
-A leitura, o resumo e a navegação funcionam sem Java. **A validação XSD requer Java 11 ou superior**, disponível em JAVA_HOME ou no PATH, uma pasta confiável e os XSD correspondentes. A extensão usa o validador JAXP local. Nenhum esquema é obtido automaticamente.
-
-1. Acesse a [documentação técnica oficial](https://www.gov.br/esocial/pt-br/documentacao-tecnica). Escolha uma revisão adequada à data e ao ambiente. O namespace S-1.3, por si só, não distingue todas as revisões.
-2. Descompacte os arquivos da revisão em uma pasta própria e preserve as dependências. Não misture revisões. Se necessário, inclua a dependência local de XMLDSig indicada no pacote.
-3. Execute **eSocial Explorer: Escolher pasta de esquemas XSD**. Escolha a pasta raiz dos arquivos descompactados. A escolha fica em `esocialExplorer.catalogPath` nas configurações pessoais.
-4. Clique em **Validar**. Confira o estado do XSD, os diagnósticos do painel e o pacote indicado nos detalhes técnicos. Em caso de instalação posterior do Java, reinicie o VS Code. Sem esquema correspondente, o resultado permanece não verificado.
-
-A validação XSD considera o documento inteiro. Um envelope que não tenha seu próprio XSD fica sem validação integral. A análise posicional local usa SAX e verificações adicionais. Regras cadastrais, de assinatura criptográfica, tributárias e de recepção pelo governo exigem verificação independente. Em um arquivo com assinatura detectada, o editor Bosque oferece uma cópia separada. Qualquer alteração pode invalidar a assinatura. Não use os exemplos sintéticos para transmissão.
-
-## Privacidade e opções
-
-O XML é processado localmente. A extensão não envia XML, identificadores ou valores, não lê certificados e não acessa o banco da folha. A consulta externa ao portal e a atualização pela rede dependem de uma ação explícita. A leitura de uma ficha usa o guia local. Em modo restrito, a busca entre arquivos e o validador externo são desativados. O mascaramento se aplica aos identificadores nos detalhes, não ao XML original ou ao texto copiado.
-
-Pesquise `esocialExplorer` nas configurações. Ajuste guias, dicas, mascote estática, inspeção inicial, mascaramento, tamanho da tabulação, formatador nativo, intervalo de análise, limite por arquivo e escopo de busca. O padrão é de 5 MiB por arquivo e até 450 arquivos no diretório. A busca também inclui documentos XML abertos. Para isolar um cenário, feche cópias de teste em outras pastas. O analisador interrompe entradas com mais de 150 níveis ou 160 mil elementos. A árvore interna limita a quantidade de itens simultâneos e permite filtrar por nome.
-
-## Desenvolvimento
-
-Abra a pasta do código-fonte com Node.js 24 e Python 3 instalados. O editor e o parser vêm empacotados localmente, com versões e hashes em `scripts/vendor.sha256`. Use `npm run compile` e F5. O build local remove anotações TypeScript com a API do Node. O verificador de tipos é separado. Rode `npm ci` para instalar exatamente as ferramentas registradas no lockfile. A compilação local e os testes de domínio não exigem essas ferramentas.
-
-| Comando | Finalidade |
-| --- | --- |
-| `npm run preview` | Gerar a demonstração local na pasta release |
-| `npm run compile` | Gerar JavaScript local a partir de src |
-| `npm run typecheck` | Verificar tipos com TypeScript estrito após instalar dependências |
-| `npm run lint` | Conferir sintaxe, manifesto e padrões de segurança do projeto |
-| `npm test` | Testar domínio, ponte simulada e validador local, exigindo 100% de cobertura de linhas nos módulos centrais |
-| `npm run test:mutation` | Executar Stryker no núcleo financeiro, exigindo 100% de mutantes mortos |
-| `npm run bench` | Medir processamento e busca por intervalo em entradas compactadas |
-| `npm run test:ui` | Rodar Playwright após instalar Chromium com `npx playwright install chromium` ou definir CHROMIUM_PATH |
-| `npm run test:host` | Executar o teste do Extension Development Host. VSCODE_EXECUTABLE_PATH permite indicar o executável local |
-| `npm run package` | Empacotar pelo vsce quando disponível |
-| `npm run package:offline` | Empacotar localmente com a biblioteca padrão do Python 3 |
-=======
 | Evento | O que o Resumo mostra |
 | --- | --- |
 | **S-1210** | Pagamentos, total líquido, conferências e vínculo com o demonstrativo de origem |
@@ -166,7 +120,6 @@ Abra a pasta do código-fonte com Node.js 24 e Python 3 instalados. O editor e o
 | **S-5001** | Bases de contribuição separadas |
 | **S-5002** | Registros de IRRF por tipo |
 | Demais eventos S-1.3 | Campos preenchidos do evento, com o guia de cada campo |
->>>>>>> b330d2b (doc: change the doc)
 
 ## ✅ Validação XSD
 
@@ -224,10 +177,12 @@ Pesquise `esocialExplorer` nas configurações do VS Code.
 Requisitos: **Node.js 24** e **Python 3** (Java 11+ para o validador).
 
 ```bash
-npm run compile     # gera dist/ a partir de src/
-npm test            # testes de domínio, ponte e validador
-npm run preview     # gera a demonstração HTML em release/
-npm run package     # empacota o VSIX (vsce)
+npm ci                 # instala as ferramentas do lockfile
+npm run compile        # gera dist/ a partir de src/
+npm test               # testes com 100% de linhas, ramos e funções no núcleo
+npm run test:mutation  # Stryker nos 6 módulos do núcleo (100% de mutantes mortos)
+npm run preview        # gera a demonstração HTML em release/
+npm run package        # empacota o VSIX (vsce)
 ```
 
 Pressione `F5` no VS Code para abrir o Extension Development Host. Veja todos os comandos no [manual](docs/Manual.md#desenvolvimento).

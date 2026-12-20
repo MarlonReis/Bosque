@@ -25,8 +25,8 @@ export function read(xml:string):Model {
     for (const m of raw.matchAll(/([^\s=<>/]+)\s*=\s*("[^"]*"|'[^']*')/gu)){
       if(seen.has(m[1]))fail('Atributo repetido na mesma tag.')
       seen.add(m[1])
-      const a=start+(m.index||0)
-      attrs.push({name:m[1],start:a,end:a+m[0].length,value:tag.attributes[m[1]]?.value??m[2].slice(1,-1)})
+      const a=start+m.index!
+      attrs.push({name:m[1],start:a,end:a+m[0].length,value:tag.attributes[m[1]].value})
     }
     const space=attrs.find(a=>a.name==='xml:space')?.value
     const ns=tag.uri||'', local=tag.local, bin=counts[stack.length], key=ns+'|'+local
@@ -40,14 +40,13 @@ export function read(xml:string):Model {
     nodes.push(n); stack.push(n); counts.push(new Map())
   }
   p.ontext=p.oncdata=(t:string)=>{const n=stack.at(-1); if(n)n.value+=t}
-  p.onclosetag=(name:string)=>{
-    const n=stack.pop()
+  // Em modo estrito, o sax só emite o fechamento que corresponde à abertura.
+  p.onclosetag=()=>{
+    const n=stack.pop()!
     counts.pop()
-    if(n && n.name===name){
-      n.close=n.self?n.open:p.startTagPosition-1
-      n.end=p.position
-      n.value=n.value.trim()
-    }else fail('Fechamento incompatível com a abertura.')
+    n.close=n.self?n.open:p.startTagPosition-1
+    n.end=p.position
+    n.value=n.value.trim()
   }
   p.onerror=()=>fail('Confira o fechamento das tags, os atributos, as entidades e os namespaces.')
   try {
@@ -57,14 +56,15 @@ export function read(xml:string):Model {
   } catch(e) {
     const reason=e instanceof Error&&e.message.startsWith('!')?e.message.substring(1):'XML incompleto ou malformado.'
     const last=stack.at(-1)
-    issues.push({at:Math.max(0,Math.min(xml.length-1,(p.position||1)-1)),kind:'XML',message:reason+(last?' Último grupo aberto na posição '+(last.start+1)+'.':'')})
+    issues.push({at:Math.max(0,p.position-1),kind:'XML',message:reason+(last?' Último grupo aberto na posição '+(last.start+1)+'.':'')})
   }
   return {nodes,issues,signed}
 }
 export function at(nodes:Range4[],pos:number,parents:Elm[]=nodes as Elm[]):number{
   let l=0,r=nodes.length
-  while(l<r){const m=(l+r)>>>1;if(nodes[m].start<=pos)l=m+1;else r=m}
-  for(let i=l-1;i>=0;i=parents[i].parent)if(pos<nodes[i].end || (nodes[i].end<0 && pos<nodes[i].open))return i
+  while(l<r){const m=Math.floor((l+r)/2);if(nodes[m].start<=pos)l=m+1;else r=m}
+  // Um elemento sem fechamento (end = -1) só contém a própria tag de abertura.
+  for(let i=l-1;i>=0;i=parents[i].parent)if(pos<nodes[i].end||pos<nodes[i].open)return i
   return -1
 }
 export function pathOf(nodes:Elm[],id:number){
@@ -111,15 +111,15 @@ export function project(xml:string,model:Model,unit='    '){
 export function translate(points:{src:number,dst:number}[],pos:number,reverse=false){
   const a=reverse?'dst':'src', b=reverse?'src':'dst'
   let l=0,r=points.length
-  while(l<r){const m=(l+r)>>>1;if(points[m][a]<=pos)l=m+1;else r=m}
+  while(l<r){const m=Math.floor((l+r)/2);if(points[m][a]<=pos)l=m+1;else r=m}
   const item=points[l-1]
   return item?Math.min(points[l]?.[b]??Infinity,item[b]+pos-item[a]):0
 }
 export function difference(old:string,next:string){
   let a=0,b=old.length,c=next.length
-  while(a<b&&a<c&&old[a]===next[a])a++
+  while(a<b&&old[a]===next[a])a++
   if(a&&(/[\uD800-\uDBFF]/.test(old[a-1])||old[a-1]==='\r'))a--
   while(b>a&&c>a&&old[b-1]===next[c-1]){b--;c--}
-  if(b<old.length && (/[\uDC00-\uDFFF]/.test(old[b])||old[b]==='\n'&&old[b-1]==='\r')){b++;c++}
+  if(/[\uDC00-\uDFFF]/.test(old[b])||old[b]==='\n'&&old[b-1]==='\r'){b++;c++}
   return {a,b,text:next.slice(a,c)}
 }

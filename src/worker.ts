@@ -5,7 +5,7 @@ import type { Book } from './knowledge'
 import { collect } from './schema'
 import type { Pack } from './schema'
 let pack:Pack|undefined,book:Book|undefined
-parentPort?.on('message',job=>{
+export function handle(job:any){
  try{
   let result
   if(job.type==='catalog'){
@@ -17,6 +17,8 @@ parentPort?.on('message',job=>{
    const m=analyze(job.text,job.version,job.options,job.trust?pack?.extra:undefined,job.trust?book:undefined)
    result=job.type==='index'?{events:m.events,receipts:m.receipts}:m
   }
-  parentPort?.postMessage({id:job.id,result})
- }catch{parentPort?.postMessage({id:job.id,error:true})}
-})
+  return {id:job.id,result}
+ }catch{return {id:job.id,error:true}}
+}
+// Stryker disable next-line all: só executa dentro da thread do worker, que a instrumentação do Stryker não alcança. O teste da thread real cobre esta linha.
+parentPort?.on('message',job=>parentPort!.postMessage(handle(job)))

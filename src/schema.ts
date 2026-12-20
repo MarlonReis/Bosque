@@ -9,7 +9,7 @@ import type { Additions } from './domain'
 type Package={root:string,hash:string,files:Record<string,string>,extra:Additions,count:number}
 export function collect(folder:string):Package{
  const root=fs.realpathSync(folder),hash=createHash('sha256'),files:Record<string,string>=Object.create(null)
- const extra:Additions={label:'',events:Object.create(null),fields:Object.create(null)}
+ const events:Additions['events']=Object.create(null),fields:Additions['fields']=Object.create(null)
  const docs:{ns:string,els:Elm[],file:string}[]=[]
  const types=new Map<string,Elm[]>()
  let bytes=0
@@ -24,7 +24,7 @@ export function collect(folder:string):Package{
    const src=fs.readFileSync(file)
    hash.update(path.relative(root,file).split(path.sep).join('/')).update('\0').update(src)
    const {nodes,issues}=read(src.toString('utf8'))
-   if(issues.length||nodes[0]?.local!=='schema')throw Error('XSD ilegível. Confira a pasta escolhida.')
+   if(issues.length||nodes[0].local!=='schema')throw Error('XSD ilegível. Confira a pasta escolhida.')
    const ns=attr(nodes[0],'targetNamespace')
    docs.push({ns,els:nodes,file})
    for(const n of nodes.filter(x=>x.level===1&&['simpleType','complexType'].includes(x.local))){
@@ -38,22 +38,20 @@ export function collect(folder:string):Package{
  const data=path.join(root,'catalogo.json')
  let revision='Revisão não declarada'
  if(fs.existsSync(data)&&fs.lstatSync(data).isFile()&&fs.statSync(data).size<5000000){
-  const meta=JSON.parse(fs.readFileSync(data,'utf8'))
+  const meta=JSON.parse(fs.readFileSync(data).toString())
   if(meta.sha256&&meta.sha256!==sum)throw Error('Revisão modificada depois da importação.')
   revision=[meta.revisao,meta.vigencia,meta.ambiente].filter(v=>typeof v==='string').join(' · ').slice(0,180)||revision
-  for(const [key,value] of Object.entries(meta.campos||{}))if(Array.isArray(value)&&value.every(v=>typeof v==='string'))extra.fields[key]=value
-  for(const [key,value] of Object.entries(meta.eventos||{}))if(Array.isArray(value)&&value.length===2&&value.every(v=>typeof v==='string'))extra.events[key]=[value[0],value[1]]
+  for(const [key,value] of Object.entries(meta.campos||{}))if(Array.isArray(value)&&value.every(v=>typeof v==='string'))fields[key]=value
+  for(const [key,value] of Object.entries(meta.eventos||{}))if(Array.isArray(value)&&value.length===2&&value.every(v=>typeof v==='string'))events[key]=[value[0],value[1]]
  }
  for(const {ns,els,file} of docs){
-  const roots=els.filter(n=>n.level===1&&n.local==='element')
-  if(!roots.length)continue
-  for(const r of roots){
+  for(const r of els.filter(n=>n.level===1&&n.local==='element')){
    const tag=attr(r,'name'),key=ns+'|'+tag
    if(files[key])throw Error('Mais de uma revisão na pasta. Selecione somente um pacote.')
    files[key]=file
-   const eventName=ns.split('/').at(-2)||''
-   if(tag!=='eSocial'||!eventName.startsWith('evt'))continue
-   if(!extra.events[ns])extra.events[ns]=catalog[eventName]||[eventName,'Evento do pacote local']
+   const eventName=ns.split('/').at(-2)
+   if(tag!=='eSocial'||!eventName?.startsWith('evt'))continue
+   if(!events[ns])events[ns]=catalog[eventName]||[eventName,'Evento do pacote local']
    const walk=(n:Elm,segments:string[])=>{
     if(n.local==='element'&&n.id!==r.id){
      const name=attr(n,'name')||attr(n,'ref').split(':').pop()||'?'
@@ -62,36 +60,36 @@ export function collect(folder:string):Package{
      const t=attr(n,'type'),parts:string[]=[]
      if(t)parts.push('Tipo '+t)
      parts.push('Ocorrências locais '+(attr(n,'minOccurs')||'1')+' a '+(attr(n,'maxOccurs')||'1')+'. Considere as condições do grupo pai.')
-     const deps=types.get(ns+'|'+t.split(':').pop())||[]
-     const inner:Elm[]=[]
-     for(let i=n.id+1;i<els.length&&els[i].start<n.end&&i<n.id+70;i++){
-      if(els[i].local==='element')break
-      inner.push(els[i])
-     }
-     for(const item of inner.concat(deps)){
+     const describe=(item:Elm)=>{
       if(item.local==='documentation'&&item.value)parts.push(item.value.slice(0,550))
       if(['enumeration','length','maxLength','minLength','fractionDigits','totalDigits','pattern','minInclusive','maxInclusive'].includes(item.local))parts.push(item.local+' · '+attr(item,'value').slice(0,100))
      }
-     extra.fields[key]=[...(extra.fields[key]||[]),...parts]
+     for(let i=n.id+1;i<els.length&&els[i].start<n.end&&i<n.id+70;i++){
+      if(els[i].local==='element')break
+      describe(els[i])
+     }
+     types.get(ns+'|'+t.split(':').pop())?.forEach(describe)
+     fields[key]=[...(fields[key]||[]),...parts]
     }
     for(const c of n.children)walk(els[c],segments)
    }
    walk(r,[])
   }
  }
- extra.label=revision+' · '+docs.length+' XSD · SHA-256 '+sum.slice(0,12)
+ const extra:Additions={label:revision+' · '+docs.length+' XSD · SHA-256 '+sum.slice(0,12),events,fields}
  return {root,hash:sum,extra,files,count:docs.length}
 }
 export type Pack=ReturnType<typeof collect>
-export async function validate(pack:Pack,n:Elm,text:string):Promise<{status:string,at?:number,reason?:string}>{
+export async function validate(pack:Pack,n:Elm,text:string,limit=16000):Promise<{status:string,at?:number,reason?:string}>{
  const file=pack.files[n.ns+'|'+n.local]
  if(!file)return {status:'Sem XSD para esta raiz'}
  const classpath=path.resolve(__dirname,'../vendor')
  return new Promise(resolve=>{
   const java=process.env.JAVA_HOME?path.join(process.env.JAVA_HOME,'bin',process.platform==='win32'?'java.exe':'java'):'java'
+  // Stryker disable next-line BooleanLiteral: windowsHide só tem efeito no Windows, fora do ambiente da mutação
   const child=spawn(java,['-Xmx192m','-cp',classpath,'Validator',pack.root,file],{windowsHide:true,cwd:classpath,stdio:['pipe','pipe','ignore']})
   let answer=''
-  const tid=setTimeout(()=>{child.kill();resolve({status:'Tempo limite do XSD'})},16000)
+  const tid=setTimeout(()=>{child.kill();resolve({status:'Tempo limite do XSD'})},limit)
   child.on('error',()=>{clearTimeout(tid);resolve({status:'Java 11+ indisponível'})})
   child.stdin.on('error',()=>{})
   child.stdout.on('data',b=>answer+=b)
