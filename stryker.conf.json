@@ -17,7 +17,12 @@
   "concurrency": 8,
   "timeoutMS": 120000,
   "mutate": [
-    "dist/core.js"
+    "dist/core.js",
+    "dist/domain.js",
+    "dist/knowledge.js",
+    "dist/schema.js",
+    "dist/worker.js",
+    "dist/xml.js"
   ],
   "ignorePatterns": [
     "node_modules",

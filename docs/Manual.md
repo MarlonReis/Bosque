@@ -114,7 +114,7 @@ Pesquise `esocialExplorer` nas configurações. Ajuste guias, dicas, mascote est
 
 ## Desenvolvimento
 
-Abra a pasta do código-fonte com Node.js 24 e Python 3 instalados. O editor e o parser vêm empacotados localmente, com versões e hashes em `scripts/vendor.sha256`. Use `npm run compile` e F5. O build local remove anotações TypeScript com a API do Node. O verificador de tipos é separado. Rode `npm install` para as ferramentas de desenvolvimento e gere o lockfile no ambiente com acesso ao registro. A compilação local e os testes de domínio não exigem essas ferramentas.
+Abra a pasta do código-fonte com Node.js 24 e Python 3 instalados. O editor e o parser vêm empacotados localmente, com versões e hashes em `scripts/vendor.sha256`. Use `npm run compile` e F5. O build local remove anotações TypeScript com a API do Node. O verificador de tipos é separado. Rode `npm ci` para instalar exatamente as ferramentas registradas no lockfile. A compilação local e os testes de domínio não exigem essas ferramentas.
 
 | Comando | Finalidade |
 | --- | --- |
@@ -122,12 +122,15 @@ Abra a pasta do código-fonte com Node.js 24 e Python 3 instalados. O editor e o
 | `npm run compile` | Gerar JavaScript local a partir de src |
 | `npm run typecheck` | Verificar tipos com TypeScript estrito após instalar dependências |
 | `npm run lint` | Conferir sintaxe, manifesto e padrões de segurança do projeto |
-| `npm test` | Testar domínio, ponte simulada e validador local, com Java disponível |
+| `npm test` | Testar domínio, ponte simulada e validador local, exigindo 100% de cobertura de linhas, ramos e funções nos módulos centrais (`core`, `domain`, `knowledge`, `schema`, `worker` e `xml`) |
+| `npm run test:mutation` | Executar Stryker nos mesmos seis módulos centrais, exigindo 100% de mutantes mortos |
 | `npm run bench` | Medir processamento e busca por intervalo em entradas compactadas |
 | `npm run test:ui` | Rodar Playwright após instalar Chromium com `npx playwright install chromium` ou definir CHROMIUM_PATH |
 | `npm run test:host` | Executar o teste do Extension Development Host. VSCODE_EXECUTABLE_PATH permite indicar o executável local |
 | `npm run package` | Empacotar pelo vsce quando disponível |
 | `npm run package:offline` | Empacotar localmente com a biblioteca padrão do Python 3 |
+
+Os testes de aprovação em `test/aprovacao.test.cjs` e `test/aprovacao-xml.test.cjs` comparam a análise de um corpus de XMLs com os registros em `test/snapshots`. Depois de uma mudança intencional no resultado, revise a diferença e regrave com `BOSQUE_SNAPSHOT=1 node --test test/aprovacao.test.cjs test/aprovacao-xml.test.cjs`. Alguns testes de validação simulam o Java com scripts de shell e são ignorados no Windows.
 
 Se alterar o validador Java, recompile com `java scripts/Compile.java` em um JDK compatível com o alvo 11. Para gerar metadados suplementares ligados ao pacote XSD, execute `npm run catalog -- pasta-xsd "revisão" AAAA-MM-DD ambiente leiaute.html tabelas.html regras.html` após a compilação. Use uma pasta nova a cada revisão. A rotina lê os XSD, registra os hashes e gera `catalogo.json`. O importador HTML incorpora descrições que consegue associar sem ambiguidade por nome e grupo pai. Tabelas e regras sem associação ficam no inventário de fontes, para revisão manual. É possível fornecer um JSON suplementar com os mapas `eventos` e `campos` ligados por namespace e caminho. Confira as diferenças antes de trocar de versão.
 

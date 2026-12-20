@@ -156,10 +156,10 @@ export function record(guide:Lookup,key:string,n:Elm,name:string,value:string,bo
   guide.fields[key]={...field,label,source:book?.source||corpus.source,refs,options,ruleNotes:note,extra,
     title:title||short||name}
  }
- if(value&&value.length<=24){
-  for(const t of info?.tables||[]){
+ if(value&&value.length<=24&&info?.tables){
+  for(const t of info.tables){
    const label=book?.tables[t]?.[value]
-   const dates=book?undefined:corpus.dates[t]?.[value]
+   const dates=book?undefined:corpus.dates[t][value]
    if(label||dates)guide.values[t+'|'+value]={label,dates}
   }
  }
